@@ -1,4 +1,5 @@
 
+using Azure;
 using Commerce_BLL.Services.Classes;
 using Commerce_BLL.Services.Interfaces;
 using Commerce_DAL;
@@ -9,6 +10,7 @@ using Commerce_DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Stripe;
@@ -26,6 +28,8 @@ namespace Commerce_PL
             builder.Services.AddScoped<IProductRepository, ProductRepository>(); 
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<ICartRepository, CartRepository>();
+            builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+            builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
             builder.Services.AddScoped<ICheckoutRepository, CheckoutRepository>();
             builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();

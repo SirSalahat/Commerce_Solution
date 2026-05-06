@@ -25,7 +25,7 @@ namespace Commerce_PL.area.Customer.Controller
         }
 
 
-        [HttpPost]
+        [HttpPost("addproductcart")]
         public IActionResult AddtoCart([FromForm]CartRequest cart)
         {
         var user= User.FindFirstValue(ClaimTypes.NameIdentifier);
