@@ -198,8 +198,14 @@ namespace Commerce_DAL.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("count")
+                        .HasColumnType("int");
 
                     b.HasKey("OrderId", "ProductId");
 

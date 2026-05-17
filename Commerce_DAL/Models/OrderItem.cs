@@ -15,5 +15,7 @@ namespace Commerce_DAL.Models
         public int ProductId { get; set; }
         public Product Product { get; set; }
         public decimal TotalPrice { get; set; }
+        public int count { get; set; }
+        public decimal Price { get; set; }
     }
 }

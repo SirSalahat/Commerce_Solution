@@ -17,7 +17,7 @@ namespace Commerce_PL.area.Customer.Controller
         {
           _checkoutService = checkoutService;
         }
-        [HttpPatch("Payment")]
+        [HttpPost("Payment")]
         public IActionResult Pay(CheckoutRequest checkoutRequest)
         {
             var userId=User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -29,8 +29,8 @@ namespace Commerce_PL.area.Customer.Controller
         [AllowAnonymous]
         public IActionResult success([FromRoute]int orderId) 
         {
-        _checkoutService.HandelPaymentSuccessProcess(orderId);
-            return Ok();
+       var result= _checkoutService.HandelPaymentSuccessProcess(orderId);
+            return Ok(result);
         }
     }
 }

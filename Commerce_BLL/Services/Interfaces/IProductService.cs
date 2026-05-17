@@ -11,5 +11,6 @@ namespace Commerce_BLL.Services.Interfaces
   public  interface IProductService:IGenericService<ProductRequest, ProductResponse, Commerce_DAL.Models.Product>
     {
         public int Add(ProductRequest request);
+      
     }
 }

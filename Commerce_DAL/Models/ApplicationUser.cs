@@ -11,6 +11,7 @@ namespace Commerce_DAL.Models
     {
        
         public string Name { get; set; }
+        
 
 
     }

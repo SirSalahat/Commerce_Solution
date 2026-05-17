@@ -33,10 +33,10 @@ namespace Commerce_PL.area.Customer.Controller
             return result ? Ok() : BadRequest();
         }
         [HttpGet]
-        public IActionResult getUserCart(string UserId)
+        public IActionResult getUserCart()
         {
             var user = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var result = _cartService.CartSummaryResponse(UserId);
+            var result = _cartService.CartSummaryResponse(user);
             return Ok(result);
         }
     }

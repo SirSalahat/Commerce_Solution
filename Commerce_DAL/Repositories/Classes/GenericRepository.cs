@@ -27,5 +27,13 @@ namespace Commerce_DAL.Repositories.Classes
             }
             throw new Exception("Entity is Null");
         }
+
+        public TEntity Get(int entity)
+        {
+
+
+           var product= _context.Set<TEntity>().Find(entity);
+            return product;
         }
+    }
 }

@@ -11,5 +11,6 @@ namespace Commerce_DAL.Repositories.Interfaces
     {
       int AddtoCart(Cart cart);
         public List<Cart> GetCart(string id);
+        bool RemoveCart(string UserId);
     }
 }

@@ -9,6 +9,7 @@ namespace Commerce_DAL.DTO.DTOResponses
    public class ProductResponse
     {
         public string Name { get; set; }
+        public int Quantity { get; set; }
 
     }
 }

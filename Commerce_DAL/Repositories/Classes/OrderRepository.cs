@@ -28,12 +28,21 @@ namespace Commerce_DAL.Repositories.Classes
 
         }
 
+        public Order? GetUserByOrder(int orderId)
+        {
+            return _context.Orders.Include(o => o.User).FirstOrDefault(o => o.Id == orderId);
+        }
+
+ 
+
+    
+
         public Order? HandelPaymentSuccessProcess(int order)
         {
 
            return _context.Orders.Include(x => x.User).FirstOrDefault(y => y.Id == order);
             
-            
         }
+
     }
 }

@@ -18,9 +18,9 @@ namespace Commerce_DAL.Repositories.Classes
             this.context = context;
         }
 
-        public int Add(OrderItem order)
+        public int Add(List<OrderItem> order)
         {
-            context.OrderItems.Add(order);
+            context.OrderItems.AddRange(order);
             return context.SaveChanges();
         }
     }

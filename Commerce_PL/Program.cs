@@ -30,6 +30,8 @@ namespace Commerce_PL
             builder.Services.AddScoped<ICartRepository, CartRepository>();
             builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<ICheckoutRepository, CheckoutRepository>();
             builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -53,6 +55,11 @@ namespace Commerce_PL
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            var userPolicy = "";
+            builder.Services.AddCors(options=>options.AddPolicy(name:userPolicy, policy =>
+            {
+                policy.AllowAnyOrigin();
+            }));
             builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
             StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
             builder.Services.AddAuthentication(options =>
@@ -84,6 +91,7 @@ namespace Commerce_PL
             app.UseHttpsRedirection();
 
             app.UseAuthentication();
+            app.UseCors(userPolicy);
             app.UseAuthorization();
             app.MapGet("/", () => Results.Redirect("/scalar"));
             

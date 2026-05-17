@@ -48,12 +48,16 @@ namespace Commerce_BLL.Services.Classes
                     Count = x.Count,
                     Product = x.Products,
                     Price = x.Products.Price
-
-                }).ToList()
-
-
+                }).ToList(),
+                TotalPrice=cartitem.Sum(x => x.Products.Price * x.Count)
             };
             return response;
+        }
+
+        public bool RemoveCart(string UserId)
+        {
+           return _cartRepository.RemoveCart(UserId);
+
         }
     }
 }

@@ -10,6 +10,6 @@ namespace Commerce_DAL.Repositories.Interfaces
    public interface IOrderItemRepository
     {
      
-        public int Add(OrderItem order);
+        public int Add(List<OrderItem> order);
     }
 }

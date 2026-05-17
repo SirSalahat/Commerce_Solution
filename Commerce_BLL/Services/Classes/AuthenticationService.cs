@@ -77,7 +77,7 @@ namespace Commerce_BLL.Services.Classes
                 var user =await _userManager.CreateAsync(setuser, registerRequest.Password);
                 if (user.Succeeded)
                 {
-                    await _userManager.AddToRoleAsync(setuser, _roleManager.Roles.FirstOrDefault(x=>x.Name=="Admin").ToString());
+                    await _userManager.AddToRoleAsync(setuser, _roleManager.Roles.FirstOrDefault(x=>x.Name=="Customer").ToString());
                     return new RegisterResponse
                     {
                        

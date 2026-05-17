@@ -27,10 +27,13 @@ namespace Commerce_DAL.Repositories.Classes
         public List<Cart> GetCart(string id)
         {
             return _applicationDbContext.Carts.Include(x=>x.Products).Where(z=>z.UserId== id).ToList();
-            ;
+        }
 
-
-
+        public bool RemoveCart(string UserId)
+        {
+            var cartitems = _applicationDbContext.Carts.Where(x => x.UserId == UserId).ToList();
+            _applicationDbContext.Carts.RemoveRange(cartitems);
+            return _applicationDbContext.SaveChanges() > 0;
 
         }
     }

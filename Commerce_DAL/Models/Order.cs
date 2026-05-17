@@ -27,10 +27,9 @@ namespace Commerce_DAL.Models
         public PaymentMethodEnum PaymentMethodEnum { get; set; }
         public decimal TotalAmount { get; set; }
         public string? PaymentId { get; set; }
-
         public string? CarrierName { get; set; }
         public string? TrackingNumber { get; set; }
         public string UserId { get; set; }
-        public ApplicationUser User     { get; set; }
+        public ApplicationUser User { get; set; }
     }
 }

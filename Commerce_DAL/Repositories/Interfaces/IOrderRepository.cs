@@ -10,6 +10,8 @@ namespace Commerce_DAL.Repositories.Interfaces
    public interface IOrderRepository
     {
         public Order? HandelPaymentSuccessProcess(int order);
+        public Order? GetUserByOrder(int orderId);
         public Order? AddOrder(Order order);
+    
     }
 }

@@ -12,6 +12,7 @@ namespace Commerce_BLL.Services.Interfaces
     {
        public bool AddtoCart(CartRequest cart, string UserId);
        public CartSummaryResponse CartSummaryResponse(string UserId);
+        public bool RemoveCart(string UserId);
 
     }
 }

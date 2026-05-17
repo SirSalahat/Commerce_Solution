@@ -9,6 +9,6 @@ namespace Commerce_DAL.Repositories.Interfaces
 {
    public interface IProductRepository:IGenericRespository<Product>
     {
-       
+        public int DecreaseQuantity(List<(int Id, int Quantity)> Items);
     }
 }
